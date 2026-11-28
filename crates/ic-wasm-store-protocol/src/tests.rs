@@ -2,12 +2,14 @@ use super::*;
 
 use ic_wire::{Encoding, Error as WireError, Limits, Message, evolution::inline::Inline};
 
-fn encode<T: for<'de> Inline<'de>>(
+fn encode<T: serde::Serialize + for<'de> Inline<'de>>(
     value: T,
     encoding: Encoding,
     limits: Limits,
 ) -> Result<Vec<u8>, WireError> {
-    ic_wire::encode(&Message(value), encoding, limits)
+    let shared = ic_wire::evolution::encode_closed_core(&value, encoding, limits)?;
+    assert_eq!(ic_wire::encode(&Message(value), encoding, limits)?, shared);
+    Ok(shared)
 }
 
 fn decode<'de, T: Inline<'de>>(

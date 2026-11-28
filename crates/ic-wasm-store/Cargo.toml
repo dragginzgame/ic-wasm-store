@@ -23,7 +23,7 @@ maintenance-candidate = []
 
 [dependencies]
 ic-platform-protocol = { workspace = true, features = ["management-chunks"] }
-ic-platform-runtime = { workspace = true, features = ["entrypoint-macros"] }
+ic-platform-runtime = { workspace = true, features = ["entrypoint-macros", "system-raw"] }
 ic-platform-types.workspace = true
 ic-storage.workspace = true
 ic-wasm-store-protocol = { workspace = true, features = ["wire-codec"] }

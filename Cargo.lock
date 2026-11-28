@@ -117,9 +117,9 @@ dependencies = [
 
 [[package]]
 name = "ic-platform-macros"
-version = "0.23.27"
+version = "0.23.28"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3f481b3acededb6eddaa46d7780983123e1fff15d2f5b2931658a88cd74ac758"
+checksum = "5b383f7936bcc264a763f207d3cc74ee59418417fe32e232a928870d1b5ce85d"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -138,9 +138,9 @@ dependencies = [
 
 [[package]]
 name = "ic-platform-runtime"
-version = "0.23.27"
+version = "0.23.28"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "54d94d66be307c67deb2063d1e735e781e614a26d8ec0f13ba97092a03ebb788"
+checksum = "551f3e159be2a705e5582a9f16fa097b836d3537972ab310e797d633a693c47d"
 dependencies = [
  "ic-platform-macros",
  "ic-platform-runtime-guard",
@@ -149,9 +149,9 @@ dependencies = [
 
 [[package]]
 name = "ic-platform-runtime-guard"
-version = "0.23.27"
+version = "0.23.28"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "26753889d6a2849a9844bef6064dbccfda89e8d76b4fbd7cc5eb6a34c4c79268"
+checksum = "36b681d1078a9cd00a34a7573a7535864acdc38cf3c956e94f6575d58f987121"
 
 [[package]]
 name = "ic-platform-types"
@@ -178,7 +178,7 @@ dependencies = [
 
 [[package]]
 name = "ic-wasm-store"
-version = "0.13.0"
+version = "0.14.0"
 dependencies = [
  "ic-platform-protocol",
  "ic-platform-runtime",
@@ -195,7 +195,7 @@ dependencies = [
 
 [[package]]
 name = "ic-wasm-store-protocol"
-version = "0.13.0"
+version = "0.14.0"
 dependencies = [
  "ic-wire",
  "serde",
@@ -206,9 +206,9 @@ dependencies = [
 
 [[package]]
 name = "ic-wire"
-version = "0.33.1"
+version = "0.34.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fbe99a03e083340899084fef793e95c617803117c7067b86f5b372f876357cb8"
+checksum = "44d006cdf1ce2779bd5643d9febb42164061e6aa066dc44ffb08d8d8800bec74"
 dependencies = [
  "bytemuck",
  "ic-wire-derive",
@@ -220,9 +220,9 @@ dependencies = [
 
 [[package]]
 name = "ic-wire-derive"
-version = "0.33.1"
+version = "0.34.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a9d4c198e0163c12b23cb4ccfab660439fd895c6cbacd6a15c3f5e8f6595edfc"
+checksum = "addc9e28e21dca2dabda96b93ec39d8fcebc38c4b37524b6a4949e7827573bb1"
 dependencies = [
  "proc-macro2",
  "quote",

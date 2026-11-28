@@ -135,10 +135,14 @@ async fn closed_upgrade_preserves_removal_fences_and_exact_activation_owner() {
             crate::wire_limits(store::LIMITS),
         )
         .unwrap();
+        let refusal = pic
+            .update_call(id, operator, "remove", wrong_direction)
+            .await
+            .unwrap_err();
         assert!(
-            pic.update_call(id, operator, "remove", wrong_direction)
-                .await
-                .is_err()
+            refusal
+                .reject_message
+                .contains("Guard(\"Store Wire request header:")
         );
         let mut conflicting = manifest.clone();
         conflicting.hash[0] ^= 1;
@@ -198,7 +202,20 @@ async fn closed_upgrade_preserves_removal_fences_and_exact_activation_owner() {
         .await
         .unwrap_err();
     assert_eq!(refusal.error_code, ErrorCode::CanisterCalledTrap);
-    assert!(refusal.reject_message.contains("Decode(Identity)"));
+    assert!(
+        refusal
+            .reject_message
+            .contains("Guard(\"Store Wire request header:")
+    );
+    let refusal = pic
+        .update_call(id, operator, "observe_preservation", b"IW".to_vec())
+        .await
+        .unwrap_err();
+    assert!(
+        refusal
+            .reject_message
+            .contains("Guard(\"Store Wire request header is truncated")
+    );
     assert_eq!(preservation_pages(&client, &attempt).await, preserved);
     let candidate = std::fs::read(std::env::var_os("IC_WASM_STORE_CANDIDATE").unwrap()).unwrap();
     pic.stop_canister(id, Some(operator)).await.unwrap();

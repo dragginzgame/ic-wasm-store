@@ -7,16 +7,23 @@ macro_rules! mount_endpoint {
         mod $name {
             use super::{fail, protocol, runtime, system};
 
-            /// Enforce the request budget and the controller gate when selected.
+            /// Check caller, size and fixed Wire header before copying the payload.
             fn admit() -> Result<(), String> {
                 if $controller && !system::is_controller(&system::caller()) {
                     return Err("Store controller required".into());
                 }
-                if system::argument_size() > protocol::$input_limits.bytes {
+                let length = system::argument_size();
+                if length > protocol::$input_limits.bytes {
                     return Err("Store frame too large".into());
                 }
 
-                Ok(())
+                let mut header = [0; _];
+                if length < header.len() {
+                    return Err("Store Wire request header is truncated".into());
+                }
+                runtime::raw::msg_arg_data_copy(&mut header, 0);
+                ic_wire::validate_request_header(protocol::$id, &header)
+                    .map_err(|error| format!("Store Wire request header: {error}"))
             }
 
             fn decode(bytes: &[u8]) -> Result<$request, ic_wire::Error> {
@@ -31,8 +38,8 @@ macro_rules! mount_endpoint {
             }
 
             fn encode(reply: $reply) -> Result<Vec<u8>, ic_wire::Error> {
-                ic_wire::encode(
-                    &ic_wire::Message(reply),
+                ic_wire::evolution::encode_closed_core(
+                    &reply,
                     ic_wire::Encoding::Frame {
                         method: protocol::$id,
                         direction: ic_wire::Direction::Response,

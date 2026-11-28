@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.14.0] - 2026-11-28
+
+### ⚠️ Breaking
+
+- Update to IC Wire 0.34.0. Rust clients using the protocol's `wire-codec` feature should use Wire 0.34 for the matching codec traits.
+
+### 🔧 Changed
+
+- Validate request headers before copying payloads and share the reply encoder across endpoints. The generated Wire contracts and encoded frames are preserved.
+
 ## [0.13.0] - 2026-11-28
 
 ### ⚠️ Breaking
