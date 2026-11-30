@@ -144,3 +144,12 @@ use `CWS6` with the issuer and installer alongside each retained grant fingerpri
 A surviving controller can activate an exact orphaned closure after the captured
 owner loses controller status. Preservation stays scoped to the captured owner
 while closed. Activation preserves its owner and sequence and never restores grants.
+
+## Store 0.15 storage cut
+
+Artifact and settings records use separate v1 tags, `WSA1` and `WSS1`.
+Store 0.15 retains the four allocation names, Postcard field layouts, and Wire
+contracts. The record readers require the exact v1 tag for their record kind.
+Install 0.15 on fresh backing. A 0.14 image is refused during post-upgrade
+when loading settings. Qualification verifies that the prior executable can
+resume after a refused upgrade and publish its retained upload.

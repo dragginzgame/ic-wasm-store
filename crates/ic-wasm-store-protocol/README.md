@@ -7,8 +7,8 @@ it does not make network calls, manage stable memory or deploy code.
 
 ```toml
 [dependencies]
-ic-wasm-store-protocol = { version = "0.14", features = ["wire-codec"] }
-ic-wire = { version = "0.34.0", default-features = false }
+ic-wasm-store-protocol = { version = "0.15", features = ["wire-codec"] }
+ic-wire = { version = "0.34.1", default-features = false }
 ```
 
 A release is an application-defined name and version, bound to a SHA-256 digest,
@@ -60,7 +60,7 @@ admits at most 32 active grants.
 - [Compatibility and removal semantics](https://github.com/dragginzgame/ic-wasm-store/blob/v0.9.0/docs/design/extraction.md)
 ## Wire frames
 
-Store 0.14 uses IC Wire 0.34 with the sparse frame format introduced in 0.13.
+Store 0.15 uses IC Wire 0.34 with the sparse frame format introduced in 0.13.
 Enable this crate's `wire-codec` feature for Rust clients that encode
 or decode Store messages. Enable `wire-schema` when generating client metadata.
 

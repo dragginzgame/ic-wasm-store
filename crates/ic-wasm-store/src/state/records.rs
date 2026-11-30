@@ -146,6 +146,8 @@ impl Artifact {
     }
 }
 
+const ARTIFACT_V1_TAG: &[u8; 4] = b"WSA1";
+
 impl CheckedRecord for Artifact {
     const BOUND: Bound = METADATA_BOUND;
 
@@ -154,11 +156,13 @@ impl CheckedRecord for Artifact {
             return Err("artifact invariant");
         }
 
-        encode(self, b"CWA4")
+        encode(self, ARTIFACT_V1_TAG)
     }
 
     fn decode_record(bytes: Cow<'_, [u8]>) -> Result<Self, &'static str> {
-        let payload = bytes.strip_prefix(b"CWA4").ok_or("artifact schema")?;
+        let payload = bytes
+            .strip_prefix(ARTIFACT_V1_TAG)
+            .ok_or("artifact schema")?;
         let value: Self = decode(payload).map_err(|_| "artifact record")?;
         if !value.valid() {
             return Err("artifact invariant");
@@ -218,6 +222,8 @@ impl Settings {
     }
 }
 
+const SETTINGS_V1_TAG: &[u8; 4] = b"WSS1";
+
 impl CheckedRecord for Settings {
     const BOUND: Bound = METADATA_BOUND;
 
@@ -226,11 +232,13 @@ impl CheckedRecord for Settings {
             return Err("settings invariant");
         }
 
-        encode(self, b"CWS6")
+        encode(self, SETTINGS_V1_TAG)
     }
 
     fn decode_record(bytes: Cow<'_, [u8]>) -> Result<Self, &'static str> {
-        let payload = bytes.strip_prefix(b"CWS6").ok_or("settings schema")?;
+        let payload = bytes
+            .strip_prefix(SETTINGS_V1_TAG)
+            .ok_or("settings schema")?;
         let value: Self = decode(payload).map_err(|_| "settings record")?;
         if !value.valid() {
             return Err("settings invariant");

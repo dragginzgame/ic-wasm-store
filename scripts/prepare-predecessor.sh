@@ -3,8 +3,8 @@
 set -euo pipefail
 root=$(CDPATH='' cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 cd "$root"
-version=0.9.0
-checksum=a432b775975b79c97b3c0b43b327294ac5e34a1b803984665ead44d5c5e02489
+version=0.14.0
+checksum=14eaf0c2a015e93eae51a7de0e13089d56d9d5df958ac902f60c90fe744bd6c5
 archive="$root/target/qualification/ic-wasm-store-$version.crate"
 mkdir -p target/qualification
 case "${1:-}" in

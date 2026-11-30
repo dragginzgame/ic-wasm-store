@@ -410,7 +410,7 @@ fn pins_keep_exact_owner_operation_and_release_across_reopen() {
 }
 
 #[test]
-fn previous_chunk_format_is_rejected() {
+fn artifact_and_settings_v1_reject_legacy_and_cross_kind_tags() {
     use super::records::CheckedRecord;
     use std::borrow::Cow;
 
@@ -420,9 +420,37 @@ fn previous_chunk_format_is_rejected() {
         admission: None,
         read_grants: Vec::new(),
     };
-    let mut previous = settings.encode_record().unwrap().into_owned();
-    previous[..4].copy_from_slice(b"CWS2");
-    assert!(Settings::decode_record(Cow::Owned(previous)).is_err());
+    let (manifest, _) = fixture("one", 8);
+    let artifact = Artifact {
+        hash: manifest.hash,
+        bytes: manifest.bytes,
+        chunks: manifest.chunks,
+        published: false,
+        pins: Vec::new(),
+    };
+    let settings_bytes = settings.encode_record().unwrap();
+    let artifact_bytes = artifact.encode_record().unwrap();
+    assert_eq!(&settings_bytes[..4], b"WSS1");
+    assert_eq!(&artifact_bytes[..4], b"WSA1");
+    assert!(Settings::decode_record(settings_bytes.clone()).is_ok());
+    assert!(Artifact::decode_record(artifact_bytes.clone()).is_ok());
+
+    for tag in [b"CWS1", b"CWS2", b"CWS3", b"CWS4", b"CWS6", b"WSA1"] {
+        let mut old = settings_bytes.to_vec();
+        old[..4].copy_from_slice(tag);
+        assert_eq!(
+            Settings::decode_record(Cow::Owned(old)).err(),
+            Some("settings schema")
+        );
+    }
+    for tag in [b"CWA4", b"WSS1"] {
+        let mut old = artifact_bytes.to_vec();
+        old[..4].copy_from_slice(tag);
+        assert_eq!(
+            Artifact::decode_record(Cow::Owned(old)).err(),
+            Some("artifact schema")
+        );
+    }
 }
 
 #[test]

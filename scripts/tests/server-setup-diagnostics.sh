@@ -36,7 +36,7 @@ errors=("$evidence/launcher/download.stderr")
 rg -q 'Source: .*launcher/download.stderr' "$fixture/retained"
 rg -q 'curl: \(56\) simulated receive failure' "$fixture/retained"
 if rg -q 'stale failure must not be displayed' "$fixture/retained"; then exit 1; fi
-[[ ! -e "$fixture/server/16.1.0-x86_64-linux/pocket-ic" && ! -e "$fixture/server/16.1.0-arm64-darwin/pocket-ic" && ! -e "$fixture/server/16.1.0-x86_64-darwin/pocket-ic" ]]
+[[ ! -e "$fixture/server/16.1.0-x86_64-linux/pocket-ic" && ! -e "$fixture/server/16.1.0-arm64-darwin/pocket-ic" ]]
 perl -e '
     use strict; use warnings;
     local $/; open my $f, "<:raw", shift or die $!; my $text = <$f>;

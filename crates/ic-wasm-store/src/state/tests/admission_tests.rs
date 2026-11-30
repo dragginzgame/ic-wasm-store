@@ -159,8 +159,8 @@ fn admission_settings_round_trip_and_reject_invalid_formats() {
         (b"CWS2", "settings schema"),
         (b"CWS3", "settings schema"),
         (b"CWS4", "settings schema"),
-        (b"CWS6bad", "settings record"),
-        (b"CWS6", "settings record"),
+        (b"WSS1bad", "settings record"),
+        (b"WSS1", "settings record"),
     ] {
         assert_eq!(
             Settings::decode_record(Cow::Borrowed(corrupt)).err(),

@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.15.0] - 2026-11-30
+
+### ⚠️ Breaking
+
+- Install on fresh backing. Artifact records use the `WSA1` tag and settings use `WSS1`. Stores through 0.14 cannot upgrade in place. [#12 — Hard-cut artifact and settings records to fresh v1 formats](https://github.com/dragginzgame/ic-wasm-store/issues/12)
+
+### 📦 Dependencies
+
+- Adopt IC Wire 0.34.1, Platform Runtime 0.23.29, and Toko Tooling 0.47.0.
+
 ## [0.14.0] - 2026-11-28
 
 ### ⚠️ Breaking

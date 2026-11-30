@@ -1,9 +1,9 @@
 # IC Wasm Store
 
-Store 0.10 requires fresh backing. Keep an existing 0.9 Store intact while preparing
+Store 0.15 requires fresh backing. Keep an existing Store intact while preparing
 a separate Store, republishing trusted artifacts and reconciling callers, pins and
-maintenance obligations before cutover. In-place upgrades from 0.9 refuse the old
-image. Reinstalling on the same canister erases its state.
+maintenance obligations before cutover. In-place upgrades from 0.14 and earlier
+refuse the old image. Reinstalling on the same canister erases its state.
 
 A standalone, controller-authorized Internet Computer canister for immutable,
 versioned Wasm custody. It retains resumable uploads, shared chunks, quotas and
@@ -85,12 +85,15 @@ With the replacement Platform Runtime, stop the canister and wait for `Stopped`
 before upgrading, then restart it. External ingress refused by inspection receives IC reject code 4. A guard refusal
 during handler execution traps with code 5.
 Init and post-upgrade arguments are limited to 16 KiB. Version 0.9 groups metadata under `inspect` (query) and `observe` (update).
-Store 0.10 keeps those Wire methods and introduces the storage cut described above.
+Store 0.15 keeps the 0.14 Wire contracts.
 
 This remains experimental. Availability of older code does not imply safe
 application-state rollback.
 
 ## Development
+
+The managed development tools support Linux on x86-64 and ARM64 and macOS on
+Apple silicon.
 
 Install Git, rustup and GNU Make first. From the repository root, install the
 pinned compiler, its components and the Wasm target, then prepare repository tools:
@@ -123,7 +126,7 @@ The main checks are:
 | `make build` | Standalone Store Wasm, without qualification features |
 | `make qualification-setup` | Explicit PocketIC server and released-archive preparation |
 | `make qualification-test` | Builds both qualification Wasms and runs installed tests. Set `QUALIFICATION_TEST` to a test name for focused execution |
-| `make qualification-predecessor-test` | Builds published 0.9.0 and verifies refusal and rollback when upgrading its old image |
+| `make qualification-predecessor-test` | Builds published 0.14.0 and verifies refusal and rollback when upgrading its old image |
 | `make release-verify` | Formatting, tooling admission, product tests, lints, docs and both installed qualification suites |
 | `make check-wire-api` | Compare mounted Wire contracts and release Wasm exports with the reviewed baseline |
 | `make test-tooling` | Publication, setup, diagnostics, path and delivery caller fixtures |

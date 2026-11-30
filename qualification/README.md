@@ -71,10 +71,10 @@ For a focused run, use `make qualification-test QUALIFICATION_TEST=final_cache_c
 or `QUALIFICATION_TEST=removal_at_catalog_capacity`. The owned server has a
 30-minute hard lifetime to accommodate slower hosts and closes after the command.
 
-Setup also downloads the published `ic-wasm-store` 0.9.0 archive. The predecessor
-script pins its SHA-256 (`a432b775975b79c97b3c0b43b327294ac5e34a1b803984665ead44d5c5e02489`)
+Setup also downloads the published `ic-wasm-store` 0.14.0 archive. The predecessor
+script pins its SHA-256 (`14eaf0c2a015e93eae51a7de0e13089d56d9d5df958ac902f60c90fe744bd6c5`)
 and builds its unchanged manifest and packaged lockfile with Rust 1.100.0.
-Its recorded source is `05675dbf1e10feee704bf3b7f70fff27f3b61b1a`.
+Its recorded source is `c7fe5efd24dba453675eddd846e1f96bceea16e4`.
 The separate predecessor target verifies that the current candidate rejects the previous settings format and the old executable can still read the partial upload; `make ci` includes it. Generated historical
 sources stay under ignored `target/` and are excluded from the product workspace.
 
@@ -136,7 +136,7 @@ transitive dependencies in qualification only, `paste` (RUSTSEC-2024-0436) and
 The capacity fixture proves completion under simulator instruction limits for
 that catalog shape. Its elapsed time is a local diagnostic, not an instruction
 count or production latency guarantee; it does not saturate pins on every
-artifact. The released-predecessor test exercises rollback after a refused 0.9.0 upgrade, not the
+artifact. The released-predecessor test exercises rollback after a refused 0.14.0 upgrade, not the
 historical Canic pre-extraction witness.
 
 Canic owns consumer-specific chunked installation, Root control and fleet upgrade

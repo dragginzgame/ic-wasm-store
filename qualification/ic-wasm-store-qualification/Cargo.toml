@@ -16,7 +16,6 @@ ignored = ["toko-tooling"]
 ic-testkit.workspace = true
 ic-wasm-store-protocol = { workspace = true, features = ["wire-codec"] }
 ic-wire.workspace = true
-postcard.workspace = true
 serde.workspace = true
 tokio.workspace = true
 toko-tooling.workspace = true

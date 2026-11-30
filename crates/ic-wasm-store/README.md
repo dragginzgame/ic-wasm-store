@@ -18,7 +18,7 @@ With Git, rustup and GNU Make installed, use the tagged source and its committed
 lockfile for a reproducible dependency selection:
 
 ```sh
-git clone --branch v0.14.0 https://github.com/dragginzgame/ic-wasm-store.git
+git clone --branch v0.15.0 https://github.com/dragginzgame/ic-wasm-store.git
 cd ic-wasm-store
 rustup toolchain install 1.100.0 --profile minimal --component rustfmt,clippy --target wasm32-unknown-unknown
 make build
@@ -30,7 +30,7 @@ is for qualification only; do not enable it for live deployment.
 
 ## Contract
 
-Store 0.10 requires fresh backing. For a 0.9 cutover, retain the old canister
+Store 0.15 requires fresh backing. When switching to 0.15, retain the old canister
 while republishing trusted bytes and reconciling pins and maintenance obligations.
 Pins survive controller removal. Query reads are uncertified; verify chunk hashes
 against a replicated published manifest. Coordinate management chunk-store
@@ -69,5 +69,5 @@ does not qualify consumer orchestration or live deployment.
 
 - [Protocol API](https://docs.rs/ic-wasm-store-protocol)
 - [Source and development instructions](https://github.com/dragginzgame/ic-wasm-store)
-- [Compatibility and removal semantics](https://github.com/dragginzgame/ic-wasm-store/blob/v0.14.0/docs/design/extraction.md)
-- [Qualification coverage](https://github.com/dragginzgame/ic-wasm-store/blob/v0.14.0/qualification/README.md)
+- [Compatibility and removal semantics](https://github.com/dragginzgame/ic-wasm-store/blob/v0.15.0/docs/design/extraction.md)
+- [Qualification coverage](https://github.com/dragginzgame/ic-wasm-store/blob/v0.15.0/qualification/README.md)

@@ -16,15 +16,7 @@ async fn predecessor_image_is_rejected_without_losing_upload() {
     pic.install_canister(id, support::wasm(), vec![], Some(operator))
         .await;
 
-    // The archived 0.9 canister uses fixed Postcard frames. Keep its encoding
-    // confined to this historical rollback witness.
-    fn predecessor_request(method: u64, value: &impl serde::Serialize) -> Vec<u8> {
-        let mut bytes = b"IW".to_vec();
-        bytes.extend_from_slice(&method.to_le_bytes());
-        bytes.push(0);
-        bytes.extend(postcard::to_allocvec(value).unwrap());
-        bytes
-    }
+    let client = Client { pic, id, operator };
 
     let bytes = b"\0asm\x01\0\0\0";
     let manifest = store::Manifest {
@@ -36,63 +28,44 @@ async fn predecessor_image_is_rejected_without_losing_upload() {
         bytes: bytes.len() as u64,
         chunks: vec![store::digest(bytes)],
     };
-    let prepared = pic
-        .update_call(
-            id,
-            operator,
-            "prepare",
-            predecessor_request(store::PREPARE, &manifest),
-        )
-        .await
-        .unwrap();
-    let (result, tail) =
-        postcard::take_from_bytes::<Result<store::Status, store::Error>>(&prepared[11..]).unwrap();
-    assert!(tail.is_empty());
-    assert_eq!(result.unwrap().missing, vec![0]);
+    let prepared: Result<store::Status, store::Error> = client
+        .update("prepare", store::PREPARE, &manifest, store::LIMITS)
+        .await;
+    assert_eq!(prepared.unwrap().missing, vec![0]);
     let put = store::Put {
         release: manifest.release.clone(),
         index: 0,
         bytes: bytes.to_vec(),
     };
-    let uploaded = pic
-        .update_call(id, operator, "put", predecessor_request(store::PUT, &put))
-        .await
-        .unwrap();
-    let (result, tail) =
-        postcard::take_from_bytes::<Result<store::Status, store::Error>>(&uploaded[11..]).unwrap();
-    assert!(tail.is_empty());
-    let status = result.unwrap();
+    let uploaded: Result<store::Status, store::Error> = client
+        .update("put", store::PUT, &put, store::CHUNK_LIMITS)
+        .await;
+    let status = uploaded.unwrap();
+    assert!(!status.published);
     assert!(status.missing.is_empty());
 
     pic.stop_canister(id, Some(operator)).await.unwrap();
     let error = pic
         .upgrade_canister(id, candidate, vec![], Some(operator))
         .await
-        .expect_err("legacy Storage image must be refused");
+        .expect_err("0.14 settings must be refused");
     assert_eq!(
         error.error_code,
         ic_testkit::pocket_ic::ErrorCode::CanisterTrapped
     );
     assert!(
         error.reject_message.contains("canister_post_upgrade")
-            && error.reject_message.contains("ic_wasm_store::state::State"),
+            && error
+                .reject_message
+                .contains("StableCell<ic_wasm_store::state::records::Settings>>::load"),
         "{error:?}"
     );
     pic.start_canister(id, Some(operator)).await.unwrap();
-    let observed = pic
-        .update_call(
-            id,
-            operator,
-            "observe",
-            predecessor_request(store::OBSERVE, &store::Observe::Status(manifest.release)),
-        )
-        .await
-        .unwrap();
-    let (result, tail) =
-        postcard::take_from_bytes::<Result<store::Observation, store::Error>>(&observed[11..])
-            .unwrap();
-    assert!(tail.is_empty());
-    assert_eq!(result, Ok(store::Observation::Status(status)));
+    assert_eq!(client.status(&manifest.release).await, status);
+    let published: Result<store::Status, store::Error> = client
+        .update("publish", store::PUBLISH, &manifest.release, store::LIMITS)
+        .await;
+    assert!(published.unwrap().published);
 }
 
 #[tokio::test(flavor = "current_thread")]
