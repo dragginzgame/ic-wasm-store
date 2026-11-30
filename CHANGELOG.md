@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.15.1] - 2026-11-30
+
+### 📦 Dependencies
+
+- Use IC Wire 0.34.2 in the product and qualification workspaces.
+
+### 🧪 Testing
+
+- Use Testkit 0.111.0 for the installed qualification client and PocketIC launcher. Managed simulator setup runs on Linux x86-64 and Apple silicon.
+
 ## [0.15.0] - 2026-11-30
 
 ### ⚠️ Breaking

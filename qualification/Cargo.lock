@@ -772,9 +772,9 @@ dependencies = [
 
 [[package]]
 name = "ic-testkit"
-version = "0.110.7"
+version = "0.111.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5463264da5b8f41e3074e337f995348e08e2d450a380538cd6d75e7e96925167"
+checksum = "5ff89efd9284a1408db549e53ae1068c5dbc6a79f753d953ea20c670508f6176"
 dependencies = [
  "pocket-ic",
 ]
@@ -799,7 +799,7 @@ dependencies = [
 
 [[package]]
 name = "ic-wasm-store-protocol"
-version = "0.15.0"
+version = "0.15.1"
 dependencies = [
  "ic-wire",
  "serde",
@@ -821,9 +821,9 @@ dependencies = [
 
 [[package]]
 name = "ic-wire"
-version = "0.34.1"
+version = "0.34.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2261f18f584f00b1e9bdb2ea75f5317417c7072ef102d32de377dd0a5b448c5d"
+checksum = "3d5fa5f102879dd16d2212868876f00f0599ef8e44c57a6b74acde1872167284"
 dependencies = [
  "bytemuck",
  "ic-wire-derive",
@@ -834,9 +834,9 @@ dependencies = [
 
 [[package]]
 name = "ic-wire-derive"
-version = "0.34.1"
+version = "0.34.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5d500cd97dfef13cc3571d26b2b01739e6f483c39264c733cfd25c8d6fa3a238"
+checksum = "c4dea5c99fa0eb529ea31e79414413f7a731905b99965a84ed356fcbd42f960f"
 dependencies = [
  "proc-macro2",
  "quote",
