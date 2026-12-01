@@ -24,9 +24,8 @@ help:
 	  'make clippy-wasm           Lint Store Wasm with all features' \
 	  'make clippy-qualification  Lint the qualification workspace' \
 	  'make doc                   Check documentation for both workspaces' \
-	  'make qualification-setup   Admit the launcher; prepare PocketIC and the released archive' \
+	  'make qualification-setup   Admit the launcher and prepare PocketIC' \
 	  'make qualification-test    Test installed custody, cache and maintenance' \
-	  'make qualification-predecessor-test  Test upgrade from published 0.14.0' \
 	  'make test-publication      Test publication admission without uploads' \
 	  'make test-script-paths     Test setup/build paths with CDPATH enabled' \
 	  'make test-setup-evidence   Test CI setup failure collection and launcher selection' \
@@ -60,13 +59,9 @@ testkit-launcher-check:
 	bash scripts/testkit-launcher.sh check > /dev/null
 qualification-setup:
 	bash scripts/prepare-server.sh
-	bash scripts/prepare-predecessor.sh setup
 qualification-test:
 	bash scripts/test-installed.sh $(QUALIFICATION_TEST)
-.PHONY: qualification-predecessor-test publication-admission test-publication
-qualification-predecessor-test:
-	bash scripts/prepare-predecessor.sh build
-	IC_WASM_STORE_WASM="$(CURDIR)/target/qualification/predecessor.wasm" bash scripts/test-installed.sh predecessor_image_is_rejected --ignored
+.PHONY: publication-admission test-publication
 publication-admission:
 	bash scripts/check-publication.sh
 test-publication:

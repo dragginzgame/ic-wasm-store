@@ -9,7 +9,7 @@ smaller product proof. No version projection or alternate source checkout is use
 | Development: focused `test-*`, `clippy-*`, `doc`, `qualification-test` | Changed behavior, selected by the developer; no delivery effects |
 | Changed tooling: `make test-tooling` | Consumer publication, setup, path, diagnostics, dispatch and evidence fixtures |
 | Repository CI: `make ci` | Product release verification plus tooling fixtures; hosted security job owns the one history scan |
-| Release/publication: `make release-verify` | Early native/Wasm/qualification Clippy; snapshot admission; formatting, native tests and docs; current and predecessor installed stages |
+| Release/publication: `make release-verify` | Early native/Wasm/qualification Clippy; snapshot admission; formatting, native tests and docs; the complete installed suite |
 | `make publish-check` / `make publish` | Shared adapter invokes release verification, then fresh clean-source, Wasm archive and pushed-source provenance admission; Cargo verifies native archives and performs its selected dry-run/upload |
 | Recovery: repeat the owning command after diagnosis | Fresh compilation/admission; only valid original installed execution proofs can be reused |
 
@@ -17,22 +17,21 @@ Use `make publish` as the qualification owner during authorized delivery rather
 than stacking `ci`, `publish-check` and `publish`. Tooling fixtures remain required
 when their callers change and in CI, but are absent from ordinary publication.
 All release prerequisites must succeed before installed execution. The installed
-runner builds original/candidate Wasm once, builds the frozen predecessor, and
+runner builds the original, candidate, and incompatible-settings Wasm once and
 uses Cargo's executable artifact record for the installed test binary.
 
 For authorized upload of prepared, committed and pushed source, run only
 `make publish`. `make release-verify` is a standalone readiness check and
 `make publish-check` is an optional registry dry run. Both run the product gate,
-so running either before upload repeats qualification except for installed stages
-whose exact-input proofs remain admissible. Neither is a required upload step.
+so running either before upload repeats qualification except when the installed suite’s exact-input proof remains admissible. Neither is a required upload step.
 Fresh source, archive and registry admission still runs on every publication.
 
 ## Exact installed execution evidence
 
-`scripts/release-installed.sh` selects two stages through the published shared
-`run-validation-stage.pl`: the complete current installed suite, then the published
-0.14.0 predecessor upgrade refusal and rollback witness. Each has an independent immutable execution
-proof and a fresh admission. The state is `target/installed-evidence/stages`;
+`scripts/release-installed.sh` runs the complete installed suite through the
+published shared `run-validation-stage.pl`. The suite includes upgrade refusal
+and rollback using the local incompatible-settings fixture. Each invocation
+requires a fresh admission against an immutable execution proof. The state is `target/installed-evidence/stages`;
 each invocation retains its environments and admissions in a unique `selection.*`.
 The source label hashes the complete Git-visible working file inventory, including
 untracked files. It is a content label, not an assertion of a clean Git commit.
@@ -40,8 +39,8 @@ Publication independently requires clean committed/pushed source.
 
 Reuse is qualified for Linux x86_64 only. The observer binds consumer source and
 script inventories, both workspace manifests/locks, toolchain declaration,
-snapshot receipt, actual test/launcher/server executables, selected original and
-candidate Wasm, their dynamically linked libraries, Perl runtime modules and
+snapshot receipt, actual test/launcher/server executables, selected original,
+candidate, and incompatible-settings Wasm, their dynamically linked libraries, Perl runtime modules and
 loader/network/time configuration. The shared runner additionally binds its own
 bytes, argv, working directory, host/kernel and exact bounded environment. Cargo
 compilation always runs before observation: compiler/configuration/dependency
@@ -67,11 +66,8 @@ Raw logs and cache hits alone are not evidence.
 
 - Compilation/fixture preparation failure: repair the named failure and repeat
   release verification. No installed execution is inferred from partial builds.
-- Current-stage failure: it has no successful proof. Retry executes it; no
-  predecessor pass is manufactured.
-- Predecessor-stage failure: the completed current proof remains available. Retry
-  freshly builds/admit artifacts, reuses current only on an exact match, and
-  executes the failed stage.
+- Installed suite failure: repair the failure and repeat qualification. A failed
+  suite has no successful execution proof.
 - Archive/provenance failure after installed qualification: repair that admission
   and retry publication. Original installed proofs remain usable if their inputs
   match; source and archives are always admitted afresh. Never edit proof origins.
@@ -95,13 +91,12 @@ through validation and delivery.
 ## Qualification and cost
 
 `make test-delivery-flow` qualifies the actual Make dispatch under parallel Make,
-early lint/product failure, shared builds, and installed/predecessor failure
+early lint/product failure, fixture builds, and installed failure
 ordering with substituted effects. `make test-installed-evidence` exercises the
 real observer and shared runner against disposable inputs: reuse, artifact/source/
 environment invalidation, missing/tampered evidence, failed-command recovery,
 drift during execution and unsafe state paths. These fixtures do not publish or
-establish installed behavior. Real current and predecessor executions qualify
-the public installed-test path separately.
+establish installed behavior. The PocketIC suite qualifies the public installed-test path.
 
 Lint, native tests, docs, Cargo preparation and archive/registry admission still
 execute. Stage admissions retain timing for actual execution versus reuse; compare

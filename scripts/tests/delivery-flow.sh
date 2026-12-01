@@ -41,14 +41,9 @@ for failure in '' clippy-native product; do
 done
 rm "$fixture/bin/bash"
 cp "$root/scripts/test-installed.sh" "$fixture/repo/scripts/"
-cat > "$fixture/repo/scripts/prepare-predecessor.sh" <<'STUB'
-#!/bin/bash
-echo predecessor >> "$FLOW_LOG"
-[[ "${FAIL_TEST:-0}" != 2 ]] || exit 47
-STUB
 cat > "$fixture/bin/cargo" <<'STUB'
 #!/bin/bash
-printf 'cargo %s | original=%s\n' "$*" "${IC_WASM_STORE_WASM:-}" >> "$FLOW_LOG"
+printf 'cargo %s | original=%s | incompatible=%s\n' "$*" "${IC_WASM_STORE_WASM:-}" "${IC_WASM_STORE_INCOMPATIBLE_SETTINGS:-}" >> "$FLOW_LOG"
 if [[ "$1" == build ]]; then
     printf 'wasm' > "$PWD/module.wasm"
     printf '{"reason":"compiler-artifact","target":{"name":"ic_wasm_store"},"filenames":["%s/module.wasm"]}\n' "$PWD"
@@ -56,23 +51,19 @@ elif [[ "${FAIL_TEST:-0}" == 1 ]]; then exit 43;
 fi
 STUB
 chmod +x "$fixture/bin/cargo"
-for failure in 0 1 2; do
+for failure in 0 1; do
     : > "$FLOW_LOG"
     status=0
     PATH="$fixture/bin:$PATH" IC_TESTKIT_POCKET_IC_URL=http://fixture FAIL_TEST="$failure" \
-        /bin/bash "$fixture/repo/scripts/test-installed.sh" --with-predecessor > "$fixture/output" 2>&1 || status=$?
-    [[ $(rg -c '^cargo build ' "$FLOW_LOG") == 2 ]]
+        /bin/bash "$fixture/repo/scripts/test-installed.sh" > "$fixture/output" 2>&1 || status=$?
+    [[ $(rg -c '^cargo build ' "$FLOW_LOG") == 3 ]]
+    [[ $(rg -c '^cargo test ' "$FLOW_LOG") == 1 ]]
+    rg -q '^cargo build .*--features incompatible-settings-fixture ' "$FLOW_LOG"
+    rg -q '^cargo test .*incompatible=.*/incompatible-settings.wasm$' "$FLOW_LOG"
     if [[ "$failure" == 0 ]]; then
         [[ "$status" == 0 ]]
-        [[ $(rg -c '^cargo test ' "$FLOW_LOG") == 2 ]]
-        rg -q 'predecessor_image_is_rejected.*original=.*/predecessor.wasm' "$FLOW_LOG"
-    elif [[ "$failure" == 1 ]]; then
-        [[ "$status" == 43 ]]
-        if rg -q '^predecessor$|predecessor_image_is_rejected' "$FLOW_LOG"; then exit 1; fi
     else
-        [[ "$status" == 47 ]]
-        rg -q '^predecessor$' "$FLOW_LOG"
-        if rg -q 'predecessor_image_is_rejected' "$FLOW_LOG"; then exit 1; fi
+        [[ "$status" == 43 ]]
     fi
 done
 if [[ $(uname -s) == Linux && $(uname -m) == x86_64 ]]; then

@@ -124,9 +124,8 @@ The main checks are:
 | `make clippy` | Product native/Wasm and qualification lint checks |
 | `make doc` | Both workspaces' documentation, with warnings denied |
 | `make build` | Standalone Store Wasm, without qualification features |
-| `make qualification-setup` | Explicit PocketIC server and released-archive preparation |
+| `make qualification-setup` | Explicit PocketIC server preparation |
 | `make qualification-test` | Builds both qualification Wasms and runs installed tests. Set `QUALIFICATION_TEST` to a test name for focused execution |
-| `make qualification-predecessor-test` | Builds published 0.14.0 and verifies refusal and rollback when upgrading its old image |
 | `make release-verify` | Formatting, tooling admission, product tests, lints, docs and both installed qualification suites |
 | `make check-wire-api` | Compare mounted Wire contracts and release Wasm exports with the reviewed baseline |
 | `make test-tooling` | Publication, setup, diagnostics, path and delivery caller fixtures |
@@ -189,8 +188,7 @@ requires explicit authorization, a clean committed source, a passing `make relea
 and archive provenance verification against the pushed source commit. Both Make
 publication targets run `make release-verify` before archive admission. This runs
 Clippy first, then formatting/tooling admission, product tests and docs, then the
-complete installed suite and published-predecessor rollback. Both installed suites
-share the current original/candidate Wasm builds within that invocation.
+complete installed suite, including incompatible-settings refusal and rollback.
 
 Tooling caller regressions run through `make test-tooling` when affected and in
 repository CI, rather than every publication. Archive creation, pushed-source
@@ -201,12 +199,12 @@ protocol changes affect Store and its installed witnesses.
 For an authorized delivery, let `make publish` own qualification; do not precede
 it with `make ci` or `make publish-check` solely as another release gate.
 Independent invocations freshly build the installed artifacts and may reuse
-their two execution proofs on Linux x86_64 through Toko Tooling's exact-input
+the installed execution proof on Linux x86_64 through Toko Tooling's exact-input
 runner. Changed artifacts, source, runtime libraries or bounded environment
 invalidate reuse; missing or damaged proofs execute again. Other hosts and
 custom runtime selections execute normally. Lint, native tests, documentation,
 source/archive and registry admission remain fresh. See the
-[delivery and recovery contract](docs/operations/delivery.md) for the stage roster,
+[delivery and recovery contract](docs/operations/delivery.md) for the installed gate,
 input scope, limitations and partial-upload recovery.
 
 Hosted Linux/macOS CI and the single history secret scan run asynchronously;

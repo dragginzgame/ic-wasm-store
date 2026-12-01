@@ -16,6 +16,7 @@ for name in Makefile Cargo.toml Cargo.lock qualification/Cargo.toml qualificatio
 done
 printf original > "$fixture/target/original.wasm"
 printf candidate > "$fixture/target/candidate.wasm"
+printf incompatible > "$fixture/target/incompatible-settings.wasm"
 cp /usr/bin/true "$fixture/target/test-binary"
 cat > "$fixture/scripts/effect.sh" <<'STUB'
 #!/bin/bash
@@ -25,8 +26,8 @@ if [[ -e target/drift ]]; then echo drift >> crates/input; fi
 STUB
 cd "$fixture"
 runner="$root/vendor/toko-tooling/scripts/ci/run-validation-stage.pl"
-jq -cnS --arg binary "$fixture/target/test-binary" --arg original "$fixture/target/original.wasm" --arg candidate "$fixture/target/candidate.wasm" \
-    '{PATH:"/usr/bin:/bin",LANG:"C",LC_ALL:"C",TZ:"UTC",STORE_TEST_BINARY:$binary,STORE_TEST_LAUNCHER:"/usr/bin/true",STORE_TEST_SERVER:"/usr/bin/true",IC_WASM_STORE_WASM:$original,IC_WASM_STORE_CANDIDATE:$candidate}' > target/environment.json
+jq -cnS --arg binary "$fixture/target/test-binary" --arg original "$fixture/target/original.wasm" --arg candidate "$fixture/target/candidate.wasm" --arg incompatible "$fixture/target/incompatible-settings.wasm" \
+    '{PATH:"/usr/bin:/bin",LANG:"C",LC_ALL:"C",TZ:"UTC",STORE_TEST_BINARY:$binary,STORE_TEST_LAUNCHER:"/usr/bin/true",STORE_TEST_SERVER:"/usr/bin/true",IC_WASM_STORE_WASM:$original,IC_WASM_STORE_CANDIDATE:$candidate,IC_WASM_STORE_INCOMPATIBLE_SETTINGS:$incompatible}' > target/environment.json
 run() {
     perl "$runner" --state target/proofs --stage current --contract store-installed-binaries/1 \
         --source 0000000000000000000000000000000000000001 --group store \
@@ -43,6 +44,8 @@ if run; then echo 'Missing required source root admitted' >&2; exit 1; fi
 mv target/saved-crates crates
 # Recompiled artifact, source inventory and environment changes invalidate evidence.
 printf changed >> target/candidate.wasm
+expect_mode executed
+printf changed >> target/incompatible-settings.wasm
 expect_mode executed
 printf new > crates/new.rs
 expect_mode executed

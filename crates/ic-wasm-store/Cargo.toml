@@ -20,6 +20,8 @@ crate-type = ["cdylib", "rlib"]
 
 [features]
 maintenance-candidate = []
+# Qualification only. Build a source with an incompatible settings tag.
+incompatible-settings-fixture = ["maintenance-candidate"]
 
 [dependencies]
 ic-platform-protocol = { workspace = true, features = ["management-chunks"] }

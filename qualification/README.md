@@ -5,7 +5,6 @@ Run these commands from the repository root after the [development setup](../REA
 ```sh
 make qualification-setup
 make qualification-test
-make qualification-predecessor-test
 ```
 
 The Testkit library selected in `qualification/Cargo.lock` supplies the upstream
@@ -62,9 +61,9 @@ Testkit's optional `managed-server` capability is not selected in this
 external-server workflow. The frozen launcher remains an explicit development
 bootstrap; migrating server ownership to that optional API is separate work.
 
-The test script builds the ordinary Store and a distinct executable with
-`maintenance-candidate`, then passes their paths to the independent qualification
-workspace. It writes build records and Wasm artifacts under `target/qualification/`.
+The test script builds the ordinary Store, a maintenance candidate, and a
+qualification fixture with an incompatible settings tag. It passes their paths
+to the independent qualification workspace. It writes build records and Wasm artifacts under `target/qualification/`.
 A separate `make build` is unnecessary for this test. The candidate feature is
 for qualification only and must not be selected for live deployment.
 
@@ -72,12 +71,10 @@ For a focused run, use `make qualification-test QUALIFICATION_TEST=final_cache_c
 or `QUALIFICATION_TEST=removal_at_catalog_capacity`. The owned server has a
 30-minute hard lifetime to accommodate slower hosts and closes after the command.
 
-Setup also downloads the published `ic-wasm-store` 0.14.0 archive. The predecessor
-script pins its SHA-256 (`14eaf0c2a015e93eae51a7de0e13089d56d9d5df958ac902f60c90fe744bd6c5`)
-and builds its unchanged manifest and packaged lockfile with Rust 1.100.0.
-Its recorded source is `c7fe5efd24dba453675eddd846e1f96bceea16e4`.
-The separate predecessor target verifies that the current candidate rejects the previous settings format and the old executable can still read the partial upload; `make ci` includes it. Generated historical
-sources stay under ignored `target/` and are excluded from the product workspace.
+The rollback test starts the qualification fixture, uploads a chunk, and tries
+to upgrade to the maintenance candidate. The candidate refuses the incompatible
+settings tag. The original fixture then resumes and publishes the retained upload.
+The fixture feature `incompatible-settings-fixture` is for qualification only.
 
 ## Coverage
 
@@ -137,8 +134,8 @@ transitive dependencies in qualification only, `paste` (RUSTSEC-2024-0436) and
 The capacity fixture proves completion under simulator instruction limits for
 that catalog shape. Its elapsed time is a local diagnostic, not an instruction
 count or production latency guarantee; it does not saturate pins on every
-artifact. The released-predecessor test exercises rollback after a refused 0.14.0 upgrade, not the
-historical Canic pre-extraction witness.
+artifact. The rollback test exercises installed upgrade refusal with the local
+settings fixture.
 
 Canic owns consumer-specific chunked installation, Root control and fleet upgrade
 qualification. Local Linux results do not qualify mainnet deployment or native

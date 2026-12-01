@@ -19,7 +19,7 @@ for my $dir ('crates','qualification/ic-wasm-store-qualification','scripts') {
 add($_) for qw(Makefile Cargo.toml Cargo.lock qualification/Cargo.toml qualification/Cargo.lock rust-toolchain.toml .toko-tooling.snapshot);
 my @executables = ($ENV{STORE_TEST_BINARY},$ENV{STORE_TEST_LAUNCHER},$ENV{STORE_TEST_SERVER},$^X,'/bin/bash');
 add('/usr/bin/ldd');
-for my $name (qw(IC_WASM_STORE_WASM IC_WASM_STORE_CANDIDATE)) { add($ENV{$name}//die "missing $name\n"); }
+for my $name (qw(IC_WASM_STORE_WASM IC_WASM_STORE_CANDIDATE IC_WASM_STORE_INCOMPATIBLE_SETTINGS)) { add($ENV{$name}//die "missing $name\n"); }
 for my $exe (@executables) {
     defined($exe) && -x $exe or die "missing executable input\n";
     add($exe);

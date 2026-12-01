@@ -8,7 +8,7 @@ it does not make network calls, manage stable memory or deploy code.
 ```toml
 [dependencies]
 ic-wasm-store-protocol = { version = "0.15", features = ["wire-codec"] }
-ic-wire = { version = "0.34.2", default-features = false }
+ic-wire = { version = "0.34.3", default-features = false }
 ```
 
 A release is an application-defined name and version, bound to a SHA-256 digest,

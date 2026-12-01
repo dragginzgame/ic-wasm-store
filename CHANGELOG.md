@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.15.2] - 2026-12-01
+
+### 📦 Dependencies
+
+- Adopt IC Wire 0.34.3, Platform Runtime 0.23.31, Platform Protocol 0.3.12, and Toko Tooling 0.47.1.
+
+### 🧪 Testing
+
+- Exercise upgrade refusal and rollback with a local Store fixture that writes an incompatible settings tag. The installed suite verifies that the rolled-back Store can still publish the retained upload. [#13 — Replace the 0.14.0 release fixture and trim retired record-tag cases](https://github.com/dragginzgame/ic-wasm-store/issues/13)
+
 ## [0.15.1] - 2026-11-30
 
 ### 📦 Dependencies

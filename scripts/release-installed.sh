@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Shared tooling owns proofs. Store selects two exact installed-test stages.
+# Shared tooling owns proofs. Store selects the complete installed suite.
 set -euo pipefail
 root=$(CDPATH='' cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 cd "$root"
@@ -11,7 +11,7 @@ for name in IC_TESTKIT_POCKET_IC_URL IC_TESTKIT_SERVER_DIRECTORY TESTKIT_RELEASE
 done
 if [[ -n "$reason" ]]; then
     printf 'Installed qualification: executing; %s\n' "$reason"
-    exec bash scripts/test-installed.sh --with-predecessor
+    exec bash scripts/test-installed.sh
 fi
 mkdir -p target/qualification
 lock="$root/target/qualification/.release-installed-lock"
@@ -31,7 +31,6 @@ check_source() {
 }
 # Compile and admit actual final artifacts on every call. Proofs cover execution only.
 bash scripts/test-installed.sh --build-only
-bash scripts/prepare-predecessor.sh build
 cargo test --locked --manifest-path qualification/Cargo.toml --test store --no-run --message-format=json-render-diagnostics > target/qualification/installed-test.jsonl
 binary=$(jq -ser '[.[] | select(.reason == "compiler-artifact" and .target.name == "store" and .executable != null) | .executable] | unique | if length == 1 then .[0] else error("expected installed test executable") end' target/qualification/installed-test.jsonl)
 launcher=$(bash scripts/testkit-launcher.sh check)
@@ -42,23 +41,16 @@ check_source
 mkdir -p target/installed-evidence
 attempt=$(mktemp -d "$root/target/installed-evidence/selection.XXXXXX")
 # One fixed runtime environment: local disposable server, no ambient configuration.
-for stage in current predecessor; do
-    check_source
-    original="$root/target/qualification/original.wasm"
-    arguments=()
-    if [[ "$stage" == predecessor ]]; then
-        original="$root/target/qualification/predecessor.wasm"
-        arguments=(predecessor_image_is_rejected --ignored)
-    fi
-    jq -cnS --arg binary "$binary" --arg launcher "$launcher" --arg server "$server" \
-        --arg original "$original" --arg candidate "$root/target/qualification/candidate.wasm" \
-        '{PATH:"/usr/bin:/bin",LANG:"C",LC_ALL:"C",TZ:"UTC",STORE_TEST_BINARY:$binary,STORE_TEST_LAUNCHER:$launcher,STORE_TEST_SERVER:$server,IC_WASM_STORE_WASM:$original,IC_WASM_STORE_CANDIDATE:$candidate}' > "$attempt/$stage-environment.json"
-    perl vendor/toko-tooling/scripts/ci/run-validation-stage.pl \
-        --state target/installed-evidence/stages --stage "$stage" --contract store-installed-binaries/1 \
-        --source "$source_commit" --group store --observe scripts/observe-installed.pl \
-        --environment "$attempt/$stage-environment.json" --max-bytes 536870912 \
-        --admission-output "$attempt/$stage-admission.json" -- \
-        /bin/bash scripts/run-server.sh "$launcher" "$root/target/qualification/server-0.111.0" \
-        "$binary" "${arguments[@]+"${arguments[@]}"}" --nocapture
-    check_source
-done
+jq -cnS --arg binary "$binary" --arg launcher "$launcher" --arg server "$server" \
+    --arg original "$root/target/qualification/original.wasm" \
+    --arg candidate "$root/target/qualification/candidate.wasm" \
+    --arg incompatible "$root/target/qualification/incompatible-settings.wasm" \
+    '{PATH:"/usr/bin:/bin",LANG:"C",LC_ALL:"C",TZ:"UTC",STORE_TEST_BINARY:$binary,STORE_TEST_LAUNCHER:$launcher,STORE_TEST_SERVER:$server,IC_WASM_STORE_WASM:$original,IC_WASM_STORE_CANDIDATE:$candidate,IC_WASM_STORE_INCOMPATIBLE_SETTINGS:$incompatible}' > "$attempt/current-environment.json"
+perl vendor/toko-tooling/scripts/ci/run-validation-stage.pl \
+    --state target/installed-evidence/stages --stage current --contract store-installed-binaries/1 \
+    --source "$source_commit" --group store --observe scripts/observe-installed.pl \
+    --environment "$attempt/current-environment.json" --max-bytes 536870912 \
+    --admission-output "$attempt/current-admission.json" -- \
+    /bin/bash scripts/run-server.sh "$launcher" "$root/target/qualification/server-0.111.0" \
+    "$binary" --nocapture
+check_source

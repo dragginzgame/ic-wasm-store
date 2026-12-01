@@ -1,8 +1,7 @@
 use super::{CanisterId, Client, frame, store, support};
 
 #[tokio::test(flavor = "current_thread")]
-#[ignore = "requires the published predecessor as the original Wasm"]
-async fn predecessor_image_is_rejected_without_losing_upload() {
+async fn incompatible_settings_are_rejected_without_losing_upload() {
     let candidate = std::fs::read(
         std::env::var_os("IC_WASM_STORE_CANDIDATE").expect("run make qualification-test"),
     )
@@ -13,7 +12,12 @@ async fn predecessor_image_is_rejected_without_losing_upload() {
     let id = pic
         .create_canister_with_settings(Some(operator), None)
         .await;
-    pic.install_canister(id, support::wasm(), vec![], Some(operator))
+    let fixture = std::fs::read(
+        std::env::var_os("IC_WASM_STORE_INCOMPATIBLE_SETTINGS")
+            .expect("run make qualification-test"),
+    )
+    .unwrap();
+    pic.install_canister(id, fixture, vec![], Some(operator))
         .await;
 
     let client = Client { pic, id, operator };
@@ -48,7 +52,7 @@ async fn predecessor_image_is_rejected_without_losing_upload() {
     let error = pic
         .upgrade_canister(id, candidate, vec![], Some(operator))
         .await
-        .expect_err("0.14 settings must be refused");
+        .expect_err("incompatible settings must be refused");
     assert_eq!(
         error.error_code,
         ic_testkit::pocket_ic::ErrorCode::CanisterTrapped

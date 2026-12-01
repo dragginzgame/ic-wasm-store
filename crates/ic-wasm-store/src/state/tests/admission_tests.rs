@@ -152,19 +152,12 @@ fn admission_settings_round_trip_and_reject_invalid_formats() {
         closed: true,
     });
     let encoded = settings.encode_record().unwrap();
-    let decoded = Settings::decode_record(encoded).unwrap();
+    let decoded = Settings::decode_record(encoded.clone()).unwrap();
     assert_eq!(decoded.admission, settings.admission);
-    for (corrupt, expected) in [
-        (b"CWS1".as_slice(), "settings schema"),
-        (b"CWS2", "settings schema"),
-        (b"CWS3", "settings schema"),
-        (b"CWS4", "settings schema"),
-        (b"WSS1bad", "settings record"),
-        (b"WSS1", "settings record"),
-    ] {
+    for corrupt in [&encoded[..4], &encoded[..5]] {
         assert_eq!(
             Settings::decode_record(Cow::Borrowed(corrupt)).err(),
-            Some(expected)
+            Some("settings record")
         );
     }
     settings.admission.as_mut().unwrap().attempt.sequence = 0;

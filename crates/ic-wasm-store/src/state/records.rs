@@ -222,7 +222,12 @@ impl Settings {
     }
 }
 
-const SETTINGS_V1_TAG: &[u8; 4] = b"WSS1";
+// Only the installed rollback fixture writes this incompatible settings tag.
+const SETTINGS_TAG: &[u8; 4] = if cfg!(feature = "incompatible-settings-fixture") {
+    b"WSST"
+} else {
+    b"WSS1"
+};
 
 impl CheckedRecord for Settings {
     const BOUND: Bound = METADATA_BOUND;
@@ -232,13 +237,11 @@ impl CheckedRecord for Settings {
             return Err("settings invariant");
         }
 
-        encode(self, SETTINGS_V1_TAG)
+        encode(self, SETTINGS_TAG)
     }
 
     fn decode_record(bytes: Cow<'_, [u8]>) -> Result<Self, &'static str> {
-        let payload = bytes
-            .strip_prefix(SETTINGS_V1_TAG)
-            .ok_or("settings schema")?;
+        let payload = bytes.strip_prefix(SETTINGS_TAG).ok_or("settings schema")?;
         let value: Self = decode(payload).map_err(|_| "settings record")?;
         if !value.valid() {
             return Err("settings invariant");

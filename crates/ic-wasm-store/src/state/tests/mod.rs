@@ -430,12 +430,17 @@ fn artifact_and_settings_v1_reject_legacy_and_cross_kind_tags() {
     };
     let settings_bytes = settings.encode_record().unwrap();
     let artifact_bytes = artifact.encode_record().unwrap();
-    assert_eq!(&settings_bytes[..4], b"WSS1");
+    let (settings_tag, incompatible_tag) = if cfg!(feature = "incompatible-settings-fixture") {
+        (b"WSST", b"WSS1")
+    } else {
+        (b"WSS1", b"WSST")
+    };
+    assert_eq!(&settings_bytes[..4], settings_tag);
     assert_eq!(&artifact_bytes[..4], b"WSA1");
     assert!(Settings::decode_record(settings_bytes.clone()).is_ok());
     assert!(Artifact::decode_record(artifact_bytes.clone()).is_ok());
 
-    for tag in [b"CWS1", b"CWS2", b"CWS3", b"CWS4", b"CWS6", b"WSA1"] {
+    for tag in [b"CWS6", b"WSA1", incompatible_tag] {
         let mut old = settings_bytes.to_vec();
         old[..4].copy_from_slice(tag);
         assert_eq!(
@@ -443,7 +448,7 @@ fn artifact_and_settings_v1_reject_legacy_and_cross_kind_tags() {
             Some("settings schema")
         );
     }
-    for tag in [b"CWA4", b"WSS1"] {
+    for tag in [b"CWA4", settings_tag] {
         let mut old = artifact_bytes.to_vec();
         old[..4].copy_from_slice(tag);
         assert_eq!(
