@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.15.3] - 2026-12-02
+
+### 📦 Dependencies
+
+- Adopt Toko Tooling 0.47.3. The release lockfiles select IC Wire 0.34.5 and IC Storage 0.80.7.
+
+### 🧪 Testing
+
+- Move the release Wasm and Wire manifest checks into the canister test module and update the exact test selector. [#14 — Place the Wire API qualification module under the canister tests](https://github.com/dragginzgame/ic-wasm-store/issues/14)
+
 ## [0.15.2] - 2026-12-01
 
 ### 📦 Dependencies

@@ -9,4 +9,4 @@ output=$2
 [[ $wasm = /* ]] || wasm="$PWD/$wasm"
 [[ $output = /* ]] || output="$PWD/$output"
 STORE_WIRE_API_WASM="$wasm" STORE_WIRE_API_OUTPUT="$output" \
-    cargo test --locked -p ic-wasm-store --lib -- canister::wire_api::write_manifests --exact --ignored
+    cargo test --locked -p ic-wasm-store --lib -- canister::tests::write_manifests --exact --ignored

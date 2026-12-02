@@ -123,9 +123,9 @@ macro_rules! endpoints {
         }
 
         #[cfg(test)]
-        fn wire_endpoints() -> Vec<wire_api::Endpoint> {
+        fn wire_endpoints() -> Vec<tests::Endpoint> {
             vec![$(
-                wire_api::Endpoint::new::<ic_wire::Message<$request>, ic_wire::Message<$reply>>(
+                tests::Endpoint::new::<ic_wire::Message<$request>, ic_wire::Message<$reply>>(
                     $export,
                     stringify!($kind),
                     protocol::$id,

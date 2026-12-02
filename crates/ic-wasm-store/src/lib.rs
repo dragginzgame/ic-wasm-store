@@ -26,7 +26,7 @@ mod canister {
     mod cache;
     mod mount;
     #[cfg(test)]
-    mod wire_api;
+    mod tests;
 
     use crate::state::State;
     use ic_platform_runtime::{self as runtime, system};

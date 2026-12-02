@@ -81,9 +81,9 @@ dependencies = [
 
 [[package]]
 name = "backon"
-version = "1.6.0"
+version = "1.7.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cffb0e931875b666fc4fcb20fee52e9bbd1ef836fd9e9e04ec21555f9f85f7ef"
+checksum = "aa51bf3329e243b4ceebb25fddaa797b3e2d225c733b215548ffd1fa99294d5d"
 dependencies = [
  "fastrand",
 ]
@@ -799,7 +799,7 @@ dependencies = [
 
 [[package]]
 name = "ic-wasm-store-protocol"
-version = "0.15.2"
+version = "0.15.3"
 dependencies = [
  "ic-wire",
  "serde",
@@ -821,9 +821,9 @@ dependencies = [
 
 [[package]]
 name = "ic-wire"
-version = "0.34.3"
+version = "0.34.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d44e6a7b6565084de2c15f70736cde6c9e44848a290de14acd2edcc107c278f2"
+checksum = "4c62a6d6919166367fa10b9af92146cf7fd28915c2d714c55dc270a2ef98fac2"
 dependencies = [
  "bytemuck",
  "ic-wire-derive",
@@ -834,9 +834,9 @@ dependencies = [
 
 [[package]]
 name = "ic-wire-derive"
-version = "0.34.3"
+version = "0.34.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fa8906a438684c92079b3b6cfc9c4f7f0f89878a9a481e023873c3efebeccdfd"
+checksum = "90b332e825407ec27ca8b29871cbc9c6a4557aeeed722bf7dcc2d65e788be157"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -1567,9 +1567,9 @@ dependencies = [
 
 [[package]]
 name = "rustls"
-version = "0.23.46"
+version = "0.23.47"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "48e13bd8c0e9365c43cfa5c9e8f9ad49d3c8444926c9aac819e0e4dc503c8fdf"
+checksum = "4ac0e747c10d93d873fd4c50b26ef47ad92d1bfb48f6922003bb514070f6e88c"
 dependencies = [
  "aws-lc-rs",
  "once_cell",
@@ -2172,9 +2172,9 @@ dependencies = [
 
 [[package]]
 name = "toko-tooling"
-version = "0.47.1"
+version = "0.47.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1d615d80abcb92b5221580b1d51736505b05c51c13efafaaaf2e0922bfc0eae1"
+checksum = "b8dcc39cae39b49b29aacb7498f32d7b004b0b1aea97e1763f27be9b46e1a968"
 
 [[package]]
 name = "tower"
