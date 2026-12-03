@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.15.4] - 2026-12-03
+
+### 📦 Dependencies
+
+- Adopt Toko Tooling 0.47.5. The release lockfiles select IC Wire 0.34.8, IC Storage 0.80.9, and Testkit 0.111.1 for the qualification client.
+
 ## [0.15.3] - 2026-12-02
 
 ### 📦 Dependencies
