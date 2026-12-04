@@ -42,25 +42,28 @@ For closed maintenance scans, `PRESERVATION` (117) returns `preservation::Page`
 with explicit `Entry::Active` and `Entry::Removed` values. Compare `Entry::order_key`
 and use the returned release as the next cursor under the same closed attempt.
 Preservation commitments must include the discriminator, not just the manifest.
-Method 113 is retired.
+
+## Read grants
 
 For direct installation, a controller calls `grant_read` (118) with a
 `ReadGrant` containing its retained pin, the installer's raw principal bytes,
 the current open maintenance sequence (zero before the first attempt), and an
-absolute deadline within five minutes. The installer calls `read_granted` (119)
+absolute deadline in IC nanoseconds within five minutes of issuance. The
+installer calls `read_granted` (119)
 with a `GrantedRead` containing the issuing controller's raw principal bytes,
 the exact grant, and the chunk index. Encode the request with `LIMITS` and decode
 the reply with `CHUNK_LIMITS`. Repeating an admitted read returns the same chunk
-while the grant remains valid. A maintenance closure invalidates all grants,
-including after activation. Expired grants are reclaimed on issuance. Store
-admits at most 32 active grants.
+while the issuer remains a controller and the grant is valid. After maintenance
+closes and reopens, issue a new grant. Issuing a grant reclaims expired grants.
+Store retains at most 32 grants.
 
 - [API documentation](https://docs.rs/ic-wasm-store-protocol)
 - [Source and development instructions](https://github.com/dragginzgame/ic-wasm-store)
-- [Compatibility and removal semantics](https://github.com/dragginzgame/ic-wasm-store/blob/v0.9.0/docs/design/extraction.md)
+- [Storage compatibility and removal semantics](https://github.com/dragginzgame/ic-wasm-store/blob/main/docs/design/extraction.md)
+
 ## Wire frames
 
-Store 0.15 uses IC Wire 0.34 with the sparse frame format introduced in 0.13.
+Store uses sparse IC Wire frames.
 Enable this crate's `wire-codec` feature for Rust clients that encode
 or decode Store messages. Enable `wire-schema` when generating client metadata.
 

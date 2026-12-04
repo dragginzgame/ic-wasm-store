@@ -38,7 +38,7 @@ pub const OBSERVE: u64 = 121;
 /// Remove a release in its expected phase.
 pub const REMOVE: u64 = 122;
 
-/// Maximum number of active read grants retained by one Store.
+/// Maximum number of retained read-grant records. Issuance checks capacity after filtering expired grants.
 pub const MAX_READ_GRANTS: usize = 32;
 /// Maximum time from grant issuance to its absolute deadline.
 pub const MAX_READ_GRANT_NS: u64 = 300_000_000_000;
@@ -335,7 +335,7 @@ pub struct Release {
     pub version: String,
 }
 impl Release {
-    /// Validate unambiguous printable labels.
+    /// Check that both labels contain 1–64 ASCII letters, digits, dots, underscores, or hyphens.
     #[must_use]
     pub fn valid(&self) -> bool {
         [&self.name, &self.version].into_iter().all(|s| {
@@ -410,13 +410,13 @@ pub struct Status {
 #[cfg_attr(any(test, feature = "wire-codec"), derive(ic_wire::WireSchema))]
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
 pub struct Chunk(#[serde(with = "serde_bytes")] pub Vec<u8>);
-/// First catalog limits are payload reservations and logical release count.
+/// Configured ceilings for reserved payload bytes and retained release labels.
 #[cfg_attr(any(test, feature = "wire-codec"), derive(ic_wire::WireSchema))]
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
 pub struct Quota {
-    /// Sum of unique artifact lengths, including incomplete uploads; excludes metadata.
+    /// Maximum reserved payload bytes, including reservations for incomplete uploads.
     pub reserved_bytes: u64,
-    /// Count includes active releases and permanent tombstones; removal does not free labels.
+    /// Maximum retained labels, including active releases and tombstones.
     pub releases: u64,
 }
 impl Default for Quota {
@@ -428,7 +428,7 @@ impl Default for Quota {
     }
 }
 impl Quota {
-    /// First backing's finite operational ceilings; physical allocation has its own limit.
+    /// Check that both configured ceilings fall within the supported ranges.
     #[must_use]
     pub fn valid(&self) -> bool {
         self.reserved_bytes > 0

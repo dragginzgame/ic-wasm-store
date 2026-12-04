@@ -167,9 +167,9 @@ dependencies = [
 
 [[package]]
 name = "ic-storage"
-version = "0.80.9"
+version = "0.80.10"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "62df5e38364bd60b667d3b3eee52f4e3ba7975eb7ef8a710e807201b7242c12f"
+checksum = "7d0e4377fe89b5be3e37eb600248a7113bcdd35f2c12194acacd5ebf842981b1"
 dependencies = [
  "ic-platform-runtime",
  "serde",
@@ -178,7 +178,7 @@ dependencies = [
 
 [[package]]
 name = "ic-wasm-store"
-version = "0.15.4"
+version = "0.15.5"
 dependencies = [
  "ic-platform-protocol",
  "ic-platform-runtime",
@@ -195,7 +195,7 @@ dependencies = [
 
 [[package]]
 name = "ic-wasm-store-protocol"
-version = "0.15.4"
+version = "0.15.5"
 dependencies = [
  "ic-wire",
  "serde",
@@ -384,9 +384,9 @@ dependencies = [
 
 [[package]]
 name = "toko-tooling"
-version = "0.47.5"
+version = "0.47.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "87229a77e2ccb49159f3cfc5adbaa2c2a01ad8a6473a34608a863771e56490d4"
+checksum = "7c5c3b933f0dfd2991fccb69e2b792f8b5327cc36043deab48564eba64d0b8fb"
 
 [[package]]
 name = "typenum"

@@ -285,7 +285,7 @@ mod canister {
 
         // read_granted
         // Reads one verified chunk when the named caller proves the exact active grant.
-        // guard  : request size; the handler checks issuer authority and the grant
+        // guard  : request size and Wire header; the handler checks issuer authority and the grant
         // limits : 16 KiB request frame, 1028 KiB response frame
         granted_endpoint!(
             read_granted,
@@ -372,7 +372,7 @@ mod canister {
     // Each concrete declaration owns its access, frame budgets and protocol identity.
     // Platform owns IC entrypoints; Wire owns codecs. No lifecycle is generated here.
     // Platform's attributes require literal byte ceilings. The guard enforces each
-    // endpoint's narrower protocol limit before Runtime captures any argument bytes.
+    // endpoint's protocol limit before Runtime copies the full argument.
     const _: () = assert!(protocol::CHUNK_LIMITS.bytes == 1_052_672);
     const _: () = assert!(protocol::LIMITS.bytes == 16_384);
 }

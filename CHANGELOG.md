@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.15.5] - 2026-12-04
+
+### 🔧 Tooling
+
+- Adopt Toko Tooling 0.47.7.
+
+### 📦 Dependencies
+
+- The product lockfile selects IC Storage 0.80.10.
+
+### 📚 Documentation
+
+- Consolidate current Store, qualification, and release instructions and remove superseded workflows.
+
 ## [0.15.4] - 2026-12-03
 
 ### 📦 Dependencies
