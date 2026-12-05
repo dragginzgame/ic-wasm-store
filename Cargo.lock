@@ -167,9 +167,9 @@ dependencies = [
 
 [[package]]
 name = "ic-storage"
-version = "0.80.10"
+version = "0.80.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7d0e4377fe89b5be3e37eb600248a7113bcdd35f2c12194acacd5ebf842981b1"
+checksum = "296335c8e84ba2f4f6438072101babf893b2e10f89c1873dac1e4ed173113d80"
 dependencies = [
  "ic-platform-runtime",
  "serde",
@@ -178,7 +178,7 @@ dependencies = [
 
 [[package]]
 name = "ic-wasm-store"
-version = "0.15.5"
+version = "0.15.6"
 dependencies = [
  "ic-platform-protocol",
  "ic-platform-runtime",
@@ -195,7 +195,7 @@ dependencies = [
 
 [[package]]
 name = "ic-wasm-store-protocol"
-version = "0.15.5"
+version = "0.15.6"
 dependencies = [
  "ic-wire",
  "serde",
@@ -206,9 +206,9 @@ dependencies = [
 
 [[package]]
 name = "ic-wire"
-version = "0.34.8"
+version = "0.34.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a6944a1b29134b4a9d623c3dc4520a61f07061198d48d522e168e9768395c7d2"
+checksum = "af025fedf54f50b525a25c5cd9e8286f54ba6107afec583f094e4eb6497d4258"
 dependencies = [
  "bytemuck",
  "ic-wire-derive",
@@ -220,9 +220,9 @@ dependencies = [
 
 [[package]]
 name = "ic-wire-derive"
-version = "0.34.8"
+version = "0.34.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8c90cad009d11573b500d49d5ea6e202d8e1803e16415e69c6ece59295532122"
+checksum = "936c1b66ba61f53fc9818ef4e1eae4717e3086c681797cbe34d19eb8745f4949"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -384,9 +384,9 @@ dependencies = [
 
 [[package]]
 name = "toko-tooling"
-version = "0.47.7"
+version = "0.48.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7c5c3b933f0dfd2991fccb69e2b792f8b5327cc36043deab48564eba64d0b8fb"
+checksum = "1f9eff8cc1f373928af6a3e6b94eac8387e70d1ed64ee9aa208548e5fd78604a"
 
 [[package]]
 name = "typenum"

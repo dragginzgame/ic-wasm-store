@@ -5,11 +5,6 @@ Store supports resumable uploads, shared chunks, quotas, operation pins, and
 management-cache preparation. The consuming application owns installation and
 fleet orchestration.
 
-**Moving from Store 0.14 or earlier requires fresh backing.** Keep the old
-canister while you republish trusted artifacts and reconcile pins, callers, and
-maintenance obligations. Reinstalling on the same canister erases its state.
-[Storage format and cutover](docs/design/extraction.md#stable-storage)
-
 ## Packages
 
 | Package | Use |
@@ -48,6 +43,7 @@ readiness is an observation. Removing a release leaves cached copies in
 place. Coordinate pending installs before calling `clear_chunk_store`, then
 prepare any needed pinned artifacts again.
 
+Before upgrading, check [storage compatibility](docs/design/extraction.md#stable-storage).
 For a compatible in-place upgrade, close maintenance admission and settle
 outstanding work. Stop the canister, wait for `Stopped`, upgrade, and restart
 it. Controllers can recover an orphaned closure with the exact retained
@@ -69,8 +65,8 @@ make install-hooks
 
 | Command | Scope |
 | --- | --- |
-| `make test` | Native protocol and Store tests |
-| `make clippy` | Native, Wasm, and qualification lint checks |
+| `make test-protocol`, `make test-store` | Native tests for one package. `make test` runs both |
+| `make clippy-native`, `make clippy-wasm`, `make clippy-qualification` | Lint one target group. `make clippy` runs all three |
 | `make doc` | Rustdoc for both workspaces |
 | `make build` | Standalone Store Wasm |
 | `make qualification-setup` | Prepare the reviewed PocketIC bundle |
@@ -79,9 +75,9 @@ make install-hooks
 | `make release-verify` | Formatting, tooling admission, lints, native tests, docs, and the installed suite |
 | `make ci` | Release verification, Wire baseline, and tooling fixtures |
 
-Run `make qualification-setup` before the installed tests or `make ci` on a
-fresh checkout. See the [qualification guide](qualification/README.md) for
-test filters and external simulator setup.
+Prepare PocketIC before running any target that executes the installed suite,
+including `make release-verify` and `make ci`. The [qualification guide](qualification/README.md)
+covers test filters and caller-owned simulators.
 
 ### Wire API baseline
 

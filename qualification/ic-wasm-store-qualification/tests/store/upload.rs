@@ -130,11 +130,11 @@ async fn versioned_upload_resumes_across_two_executables_and_reuses_bytes() {
             .await
             .is_err()
     );
-    let mut old_frame = frame(store::PREPARE, &manifest);
-    // A 0.12 request ended at the fixed payload, before the sparse block.
-    assert_eq!(old_frame.pop(), Some(0));
+    let mut truncated_frame = frame(store::PREPARE, &manifest);
+    // Even an empty sparse block must be present.
+    assert_eq!(truncated_frame.pop(), Some(0));
     assert!(
-        pic.update_call(id, operator, "prepare", old_frame)
+        pic.update_call(id, operator, "prepare", truncated_frame)
             .await
             .is_err()
     );

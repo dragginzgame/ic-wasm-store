@@ -281,7 +281,7 @@ const METADATA_BOUND: Bound = Bound::Bounded {
     is_fixed_size: false,
 };
 
-// Retained metadata uses the original tagged Postcard format.
+// The record reader has already checked and stripped the four-byte tag.
 fn decode<T: serde::de::DeserializeOwned>(payload: &[u8]) -> Result<T, &'static str> {
     if payload.len() > METADATA_BYTES as usize - 4 {
         return Err("store record size");

@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.15.6] - 2026-12-05
+
+### 🧪 Testing
+
+- Exercise unknown record tags with synthetic bytes while retaining cross-kind and incompatible-settings checks. [#15](https://github.com/dragginzgame/ic-wasm-store/issues/15)
+
+### 🔧 Tooling
+
+- Adopt Toko Tooling 0.48.3 in the product and qualification workspaces. The line-count launcher is now `tcloc`.
+
+### 📦 Dependencies
+
+- The product lockfile selects IC Storage 0.80.11 and IC Wire 0.34.9.
+
 ## [0.15.5] - 2026-12-04
 
 ### 🔧 Tooling

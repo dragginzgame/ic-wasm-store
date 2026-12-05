@@ -9,8 +9,13 @@ stable-memory allocations. [Original extraction source](https://github.com/dragg
 
 Store reopens the four named allocations under `store.*.v1`. A load failure
 traps during upgrade. Artifact and settings records use Postcard payloads
-tagged `WSA1` and `WSS1`. Each reader requires its exact tag. Upgrading from
-0.14 or earlier requires a fresh store.
+tagged `WSA1` and `WSS1`, respectively. In-place upgrades require a source
+Store from version 0.15 onward with compatible records. Each reader requires
+its exact tag.
+If the stored format is incompatible, install a fresh Store on a separate
+canister. Keep the source canister while you republish trusted artifacts and
+reconcile pins, callers, and maintenance obligations. Reinstalling on the
+source canister erases its state.
 
 An artifact key hashes the domain `Store artifact geometry v1`, the claimed
 32-byte content digest, the eight-byte big-endian length, and the ordered

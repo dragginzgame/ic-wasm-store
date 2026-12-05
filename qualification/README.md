@@ -10,15 +10,14 @@ make qualification-test
 `make install-tools` installs the reviewed `ic-testkit-server` launcher. Setup
 prepares and admits the PocketIC bundle. The tests use the Testkit client from
 the qualification lockfile and receive the server URL from the runner.
-The launcher owns server shutdown and gives the test command 30 minutes.
-The simulator lifetime includes an additional minute.
+The launcher stops the server when the test command finishes.
 
 | Override | Use |
 | --- | --- |
 | `TESTKIT_RELEASE_LAUNCHER` | Select a separately prepared 0.111.0 launcher |
 | `IC_TESTKIT_SERVER_DIRECTORY` | Select the managed bundle directory. The default is `target/qualification/server-0.111.0` |
 | `IC_TESTKIT_POCKET_IC_URL` | Run `make qualification-test` against a caller-owned simulator. Local bundle preparation is optional for this path. The caller owns server lifetime and cleanup |
-| `QUALIFICATION_TEST` | Filter the installed tests by name |
+| `QUALIFICATION_TEST` | Filter by name, e.g. `make qualification-test QUALIFICATION_TEST=incompatible_settings_are_rejected_without_losing_upload` |
 
 The runner builds the normal Store, the maintenance candidate, and the
 incompatible-settings fixture under `target/qualification/`. The

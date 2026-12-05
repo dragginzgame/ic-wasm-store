@@ -31,17 +31,12 @@ assert!(manifest.valid());
 
 `Manifest::valid` checks labels and transfer geometry. Store publication checks
 content integrity and the raw Wasm header, not full module validity. Store
-endpoints require a controller except for granted reads. Clients encode IC Wire frames using the exported
-method identifiers and frame limits; this crate is not a transport client.
+endpoints require a controller except for granted reads. Use the exported
+method identifiers and frame limits to encode client requests.
 
 Artifacts are limited to 8 MiB in 1 MiB chunks. Deleted identities remain
 reserved: only the exact original manifest can be restored. Retained pins block
 removal. The protocol is experimental and requires Rust 1.100.0.
-
-For closed maintenance scans, `PRESERVATION` (117) returns `preservation::Page`
-with explicit `Entry::Active` and `Entry::Removed` values. Compare `Entry::order_key`
-and use the returned release as the next cursor under the same closed attempt.
-Preservation commitments must include the discriminator, not just the manifest.
 
 ## Read grants
 
@@ -56,10 +51,6 @@ the reply with `CHUNK_LIMITS`. Repeating an admitted read returns the same chunk
 while the issuer remains a controller and the grant is valid. After maintenance
 closes and reopens, issue a new grant. Issuing a grant reclaims expired grants.
 Store retains at most 32 grants.
-
-- [API documentation](https://docs.rs/ic-wasm-store-protocol)
-- [Source and development instructions](https://github.com/dragginzgame/ic-wasm-store)
-- [Storage compatibility and removal semantics](https://github.com/dragginzgame/ic-wasm-store/blob/main/docs/design/extraction.md)
 
 ## Wire frames
 
@@ -91,3 +82,6 @@ let request = ic_wire::encode(
 Decode the reply as `ic_wire::Message<Result<Inspection, Error>>` with the same
 method ID and `Direction::Response`. The decoded message's first field contains
 the result.
+
+[API documentation](https://docs.rs/ic-wasm-store-protocol) ·
+[Storage, removal, and preservation scans](https://github.com/dragginzgame/ic-wasm-store/blob/main/docs/design/extraction.md)

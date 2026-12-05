@@ -410,7 +410,7 @@ fn pins_keep_exact_owner_operation_and_release_across_reopen() {
 }
 
 #[test]
-fn artifact_and_settings_v1_reject_legacy_and_cross_kind_tags() {
+fn artifact_and_settings_require_their_exact_tags() {
     use super::records::CheckedRecord;
     use std::borrow::Cow;
 
@@ -440,19 +440,20 @@ fn artifact_and_settings_v1_reject_legacy_and_cross_kind_tags() {
     assert!(Settings::decode_record(settings_bytes.clone()).is_ok());
     assert!(Artifact::decode_record(artifact_bytes.clone()).is_ok());
 
-    for tag in [b"CWS6", b"WSA1", incompatible_tag] {
-        let mut old = settings_bytes.to_vec();
-        old[..4].copy_from_slice(tag);
+    let unknown_tag = b"????";
+    for tag in [unknown_tag, b"WSA1", incompatible_tag] {
+        let mut retagged = settings_bytes.to_vec();
+        retagged[..4].copy_from_slice(tag);
         assert_eq!(
-            Settings::decode_record(Cow::Owned(old)).err(),
+            Settings::decode_record(Cow::Owned(retagged)).err(),
             Some("settings schema")
         );
     }
-    for tag in [b"CWA4", settings_tag] {
-        let mut old = artifact_bytes.to_vec();
-        old[..4].copy_from_slice(tag);
+    for tag in [unknown_tag, settings_tag] {
+        let mut retagged = artifact_bytes.to_vec();
+        retagged[..4].copy_from_slice(tag);
         assert_eq!(
-            Artifact::decode_record(Cow::Owned(old)).err(),
+            Artifact::decode_record(Cow::Owned(retagged)).err(),
             Some("artifact schema")
         );
     }

@@ -1,7 +1,8 @@
 # Delivery qualification and recovery
 
-For authorized delivery, run `make publish` from clean, committed, and pushed
-source. It runs the full product gate, admits fresh Wasm package archives and
+For authorized delivery, run `make qualification-setup` once to prepare the
+managed simulator, then `make publish` from clean, committed, and pushed
+source. Publication runs the full product gate, admits fresh Wasm package archives and
 verifies their pushed-source provenance, then uses Cargo to verify and upload
 both crates. `PACKAGE` narrows the registry upload roster. The product gate
 covers both crates for every publication.
